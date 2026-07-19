@@ -17,14 +17,14 @@
         :class="isScrolled ? 'pt-4 px-4 sm:px-6 md:px-8' : 'pt-0 px-0'"
     >
         <div
-            class="mx-auto max-w-7xl bg-transparent border-transparent shadow-none px-4 sm:px-6 lg:px-8 transition-all duration-150"
+            class="mx-auto transition-all duration-150"
             :class="isScrolled ? 'max-w-6xl bg-white/92 backdrop-blur-md border border-slate-200/60 shadow-lg rounded-2xl px-6' : 'max-w-7xl bg-transparent border-transparent shadow-none px-4 sm:px-6 lg:px-8'"
         >
             <div
                 class="flex justify-between items-center h-20 transition-all duration-150"
                 :class="isScrolled ? 'h-16' : 'h-20'"
             >
-                <!-- Logo & Brand -->
+                <!-- LOGO & BRAND -->
                 <div
                     @click="setTab('home', true)"
                     class="flex items-center gap-0.5 cursor-pointer group flex-nowrap shrink-0 whitespace-nowrap"
@@ -33,36 +33,34 @@
                     $custom_logo_id = get_theme_mod( 'custom_logo' );
                     $logo = wp_get_attachment_image_src( $custom_logo_id , 'full' );
                     if ( has_custom_logo() ) {
-                        echo '<img src="' . esc_url( $logo[0] ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" class="h-[2.2em] w-auto object-contain shrink-0 transition-transform hover:scale-105">';
+                        echo '<img src="' . esc_url( $logo[0] ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" class="h-[2.2em] w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-105">';
                     } else {
-                        // Safe fallback logo link
-                        echo '<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwwh5bACHkeLKjavFbg1ow4gp0w9jo8AiUIW3B2SIhcJYlPHLO378ArVNJgpej5zAbDUS5b9Ak2NZxl17v5Tr1ujB4O1j6U6Q1XkUmejqxjGYglyqmUMiV_OKMbPazj36Jvu6rsdGGvRMK_74-vbJxvKxqKqzcJiygN1WmX09UxPCFvuKQwqlkLDNlRuGH2rcMSnPks9P5mooGPkAnm_7kroYRtHL1yDhcA8EzQ6ux0bgzvLwbqqSwE_OUGpAh-m3oEU1SFvm1Pc9x" alt="Logo" class="h-[2.2em] w-auto object-contain shrink-0 transition-transform hover:scale-105">';
+                        echo '<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwwh5bACHkeLKjavFbg1ow4gp0w9jo8AiUIW3B2SIhcJYlPHLO378ArVNJgpej5zAbDUS5b9Ak2NZxl17v5Tr1ujB4O1j6U6Q1XkUmejqxjGYglyqmUMiV_OKMbPazj36Jvu6rsdGGvRMK_74-vbJxvKxqKqzcJiygN1WmX09UxPCFvuKQwqlkLDNlRuGH2rcMSnPks9P5mooGPkAnm_7kroYRtHL1yDhcA8EzQ6ux0bgzvLwbqqSwE_OUGpAh-m3oEU1SFvm1Pc9x" alt="Logo" class="h-[2.2em] w-auto object-contain shrink-0 transition-transform duration-300 hover:scale-105" style="border-radius: 8px; background: white; padding: 4px;">';
                     }
                     ?>
                     <span
-                        class="font-display font-black text-xl sm:text-2xl tracking-tighter leading-none shrink-0 whitespace-nowrap transition-colors"
+                        class="font-display font-black text-xl sm:text-2xl tracking-tighter leading-none shrink-0 whitespace-nowrap transition-colors duration-150"
                         :class="isScrolled ? 'text-[#002068]' : 'text-white'"
                     >
-                        <?php bloginfo( 'name' ); ?>
+                        REAMIT
                     </span>
                 </div>
 
-                <!-- Desktop Nav -->
+                <!-- DESKTOP NAV + MOBILE TRIGGER -->
                 <div class="flex items-center gap-2 lg:gap-4">
                     <nav
-                        class="hidden md:flex items-center gap-0.5 lg:gap-1.5 p-0.5 lg:p-1 rounded-full border transition-colors bg-white/5 border-white/10"
+                        class="hidden md:flex items-center gap-0.5 lg:gap-1.5 p-0.5 lg:p-1 rounded-full border transition-all duration-150"
                         :class="isScrolled ? 'bg-slate-100/70 border-slate-200/50' : 'bg-white/5 border-white/10'"
                     >
                         <template x-for="tab in tabs" :key="tab.id">
                             <button
                                 @click="setTab(tab.id)"
-                                class="relative px-3 lg:px-4 py-1.5 lg:py-2 rounded-full font-sans text-[13px] lg:text-sm font-semibold tracking-wide cursor-pointer transition-colors"
+                                class="relative px-3 lg:px-4 py-1.5 lg:py-2 rounded-full font-sans text-[13px] lg:text-sm font-semibold tracking-wide cursor-pointer transition-colors duration-120"
                                 :class="activeTab === tab.id ? (isScrolled ? 'text-white font-bold' : 'text-[#002068] font-bold') : (isScrolled ? 'text-slate-600 hover:text-[#002068] hover:bg-slate-200/40' : 'text-white/80 hover:text-white hover:bg-white/5')"
                             >
                                 <div
                                     x-show="activeTab === tab.id"
-                                    x-transition
-                                    class="absolute inset-0 rounded-full z-0 shadow-sm"
+                                    class="absolute inset-0 rounded-full z-0 shadow-sm transition-all"
                                     :class="isScrolled ? 'bg-[#002068]' : 'bg-white'"
                                 ></div>
                                 <span class="flex items-center gap-1 lg:gap-1.5 relative z-10 pointer-events-none">
@@ -73,7 +71,7 @@
                         </template>
                     </nav>
 
-                    <!-- Mobile Hamburger Menu Button -->
+                    <!-- Hamburger -->
                     <button
                         @click="isMobileMenuOpen = !isMobileMenuOpen"
                         class="md:hidden p-2 rounded-xl border cursor-pointer transition-colors"

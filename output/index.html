@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream IT Computer Academy - Leading IT Training & Freelancing Center in Naogaon</title>
+
+  <!-- Compiled Tailwind CSS with custom overrides -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Pre-load local fonts or custom styles -->
+  <style>
+    /* Handcrafted styles for smooth, standalone animations and state transitions */
+    .spa-section {
+      display: none;
+      opacity: 0;
+      transition: opacity 350ms cubic-bezier(0.25, 1, 0.5, 1), transform 350ms cubic-bezier(0.25, 1, 0.5, 1);
+      transform: translateY(15px);
+    }
+    .spa-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dot pattern from index.css */
+    .dot-pattern {
+      background-image: radial-gradient(rgba(0, 32, 104, 0.04) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom scrollbar hides */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Standard high-performance keyframe animations */
+    @keyframes floatDrift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .animate-float-drift {
+      animation: floatDrift 4s ease-in-out infinite;
+    }
+
+    @keyframes scaleUp {
+      from { opacity: 0; transform: translate(-50%, -20px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .animate-scale-up {
+      animation: scaleUp 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s infinite;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen bg-slate-50 font-sans antialiased text-slate-800">
+
+  <!-- NAVIGATION HEADER -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 pt-0 px-0 transition-all duration-300">
+    <div id="header-container" class="mx-auto max-w-7xl bg-transparent border-transparent shadow-none px-4 sm:px-6 lg:px-8 transition-all duration-300">
+      <div id="header-inner" class="flex justify-between items-center h-20 transition-all duration-300">
+
+        <!-- LOGO & BRAND -->
+        <div id="logo-trigger" class="flex items-center gap-2 cursor-pointer group flex-nowrap shrink-0 whitespace-nowrap">
+          <img
+            alt="REAMIT Logo"
+            class="h-10 w-auto object-contain shrink-0 transition-transform duration-300 hover:scale-105"
+            src="assets/images/asset_1.jpg"
+            loading="eager"
+            decoding="async"
+          />
+          <span id="logo-text" class="font-display font-black text-xl sm:text-2xl tracking-tighter leading-none shrink-0 whitespace-nowrap text-white transition-colors duration-300">
+            REAMIT
+          </span>
+        </div>
+
+        <!-- DESKTOP NAV -->
+        <div class="flex items-center gap-2 lg:gap-4">
+          <nav id="desktop-nav" class="hidden md:flex items-center gap-1 p-1 rounded-full border bg-white/5 border-white/10 transition-all duration-300">
+            <button data-tab="home" class="nav-btn relative px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold tracking-wide cursor-pointer text-white transition-all duration-200">
+              <span class="flex items-center gap-1.5 relative z-10">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Home
+              </span>
+            </button>
+            <button data-tab="courses" class="nav-btn relative px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold tracking-wide cursor-pointer text-white transition-all duration-200">
+              <span class="flex items-center gap-1.5 relative z-10">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Courses
+              </span>
+            </button>
+            <button data-tab="events" class="nav-btn relative px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold tracking-wide cursor-pointer text-white transition-all duration-200">
+              <span class="flex items-center gap-1.5 relative z-10">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Events
+              </span>
+            </button>
+            <button data-tab="about" class="nav-btn relative px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold tracking-wide cursor-pointer text-white transition-all duration-200">
+              <span class="flex items-center gap-1.5 relative z-10">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                About
+              </span>
+            </button>
+            <button data-tab="contact" class="nav-btn relative px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-semibold tracking-wide cursor-pointer text-white transition-all duration-200">
+              <span class="flex items-center gap-1.5 relative z-10">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Contact
+              </span>
+            </button>
+          </nav>
+
+          <!-- MOBILE MENU BUTTON -->
+          <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-xl border cursor-pointer text-white bg-white/10 border-white/15 hover:bg-white/15 transition-all duration-300" aria-label="Toggle Menu">
+            <svg id="hamburger-icon" class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg id="close-icon" class="hidden w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE DROPDOWN -->
+    <div id="mobile-dropdown" class="hidden md:hidden bg-white shadow-xl overflow-hidden mt-2 mx-4 rounded-2xl border border-slate-200/80">
+      <div class="px-4 py-4 space-y-1">
+        <button data-tab="home" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+          </span>
+          <span class="dot-indicator w-1.5 h-1.5 rounded-full bg-primary hidden"></span>
+        </button>
+        <button data-tab="courses" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Courses
+          </span>
+          <span class="dot-indicator w-1.5 h-1.5 rounded-full bg-primary hidden"></span>
+        </button>
+        <button data-tab="events" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Events
+          </span>
+          <span class="dot-indicator w-1.5 h-1.5 rounded-full bg-primary hidden"></span>
+        </button>
+        <button data-tab="about" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            About
+          </span>
+          <span class="dot-indicator w-1.5 h-1.5 rounded-full bg-primary hidden"></span>
+        </button>
+        <button data-tab="contact" class="mobile-nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm cursor-pointer text-slate-600 hover:bg-slate-50 transition-colors">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Contact
+          </span>
+          <span class="dot-indicator w-1.5 h-1.5 rounded-full bg-primary hidden"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPA VIEWS CONTAINERS -->
+  <main class="flex-grow pb-16 md:pb-0 overflow-hidden">
+
+    <!-- 1. HOME VIEW (SPA SECTION) -->
+    <div id="home-view" class="spa-section active">
+
+      <!-- HERO BANNER -->
+      <section id="hero-section" class="relative w-full min-h-screen flex flex-col justify-center overflow-hidden pt-20">
+
+        <!-- Abstract Particles Backdrop -->
+        <div class="absolute inset-0 bg-[#00184b] z-0 overflow-hidden">
+          <div class="absolute inset-0 opacity-15 dot-pattern"></div>
+          <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[#002068] blur-3xl opacity-50"></div>
+          <div class="absolute bottom-10 right-10 w-[500px] h-[500px] rounded-full bg-[#fdbb14]/10 blur-3xl opacity-40"></div>
+          <!-- Abstract animated line vector background -->
+          <svg class="absolute inset-0 w-full h-full stroke-white/5 stroke-[1.5] fill-none pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 100 Q 300 300 600 100 T 1200 200" />
+            <path d="M100 500 Q 500 200 900 600 T 1500 300" />
+          </svg>
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent pointer-events-none z-0"></div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <!-- Hero Left -->
+            <div class="flex flex-col gap-6 sm:gap-8 text-center lg:text-left">
+              <div class="flex justify-center lg:justify-start">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 border border-white/15 rounded-full backdrop-blur-sm">
+                  <svg class="w-3.5 h-3.5 text-[#fdbb14] animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span class="text-[11px] sm:text-xs font-bold text-slate-100 uppercase tracking-wider">Naogaon's #1 IT Training Academy</span>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-[2.85rem] xl:text-[3.5rem] text-white leading-[1.15] tracking-tight">
+                  Start Your <span class="text-[#fdbb14] relative inline-block">Freelancing Career<svg class="absolute w-full left-0 text-[#fdbb14]/50" style="height: 6px; bottom: -4px;" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="3.5" /></svg></span> With Naogaon's Premier IT Institute
+                </h1>
+                <p class="text-base sm:text-lg text-slate-100 max-w-lg mx-auto lg:mx-0 leading-relaxed drop-shadow-sm font-medium">
+                  Unlock high-demand tech skills and launch your global freelancing career. Learn directly from certified industry experts in Naogaon and start earning globally.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <button id="hero-explore-courses" class="inline-flex items-center gap-2 px-7 py-3.5 bg-[#fdbb14] text-slate-950 rounded-xl font-black text-sm shadow-[0_4px_24px_rgba(253,187,20,0.35)] cursor-pointer hover:bg-[#e0a410] active:scale-95 transition-all">
+                  Explore Courses
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <button id="hero-contact-admissions" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 hover:border-white/30 rounded-xl font-bold text-sm cursor-pointer active:scale-95 transition-all backdrop-blur-sm">
+                  <svg class="w-4 h-4 text-[#fdbb14]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Contact Admissions
+                </button>
+              </div>
+
+              <!-- Trust row -->
+              <div class="pt-6 border-t border-white/10 text-left">
+                <p class="text-[10px] sm:text-xs text-slate-300 mb-4 uppercase tracking-widest font-bold text-center lg:text-left">Trusted by professionals working on</p>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6">
+                  <div class="flex items-center gap-1.5 bg-black/35 px-3 py-1.5 rounded-lg border border-white/5 shadow-sm">
+                    <span class="text-sm font-black tracking-tighter text-[#14A800]">upwork</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#14A800]"></span>
+                    <span class="text-[10px] font-bold text-slate-300">Top Rated</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-black/35 px-3 py-1.5 rounded-lg border border-white/5 shadow-sm">
+                    <span class="text-sm font-black tracking-tighter text-[#1dbf73]">fiverr.</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#1dbf73]"></span>
+                    <span class="text-[10px] font-bold text-slate-300">Pro Academy</span>
+                  </div>
+                  <div class="hidden sm:block w-px h-6 bg-white/15"></div>
+                  <div class="flex items-center gap-2 bg-white/5 px-3.5 py-1.5 rounded-xl border border-white/10 shadow-md">
+                    <div class="flex -space-x-0.5">
+                      <svg class="w-3.5 h-3.5 text-[#fdbb14] fill-[#fdbb14]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="w-3.5 h-3.5 text-[#fdbb14] fill-[#fdbb14]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="w-3.5 h-3.5 text-[#fdbb14] fill-[#fdbb14]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="w-3.5 h-3.5 text-[#fdbb14] fill-[#fdbb14]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="w-3.5 h-3.5 text-[#fdbb14] fill-[#fdbb14]" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-extrabold text-white leading-none">4.9/5 Stars</p>
+                      <p class="text-[10px] text-slate-300 leading-none mt-0.5">(350+ Reviews)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Right -->
+            <div class="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-none mx-auto group">
+              <div class="absolute inset-0 bg-[#002068]/60 rounded-2xl translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 -z-10 border border-white/10 transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5"></div>
+              <div class="absolute -inset-3 border border-[#fdbb14]/20 rounded-3xl opacity-25 -z-20 pointer-events-none"></div>
+
+              <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-slate-950">
+                <img
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="assets/images/asset_2.jpg"
+                  alt="Dream IT studio and mentorship"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none"></div>
+              </div>
+
+              <!-- Badges -->
+              <div class="absolute -top-4 -right-3 sm:-top-5 sm:-right-4 bg-white px-3.5 py-2 rounded-xl shadow-xl border border-slate-100 flex items-center gap-2 animate-float-drift z-10">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-[11px] font-black uppercase tracking-wider text-slate-800 whitespace-nowrap">Admissions Open</span>
+              </div>
+
+              <div class="absolute -bottom-4 -left-4 bg-slate-900/90 text-white px-4 py-2.5 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 animate-float-drift z-10" style="animation-delay: 0.7s;">
+                <div class="p-1 bg-[#fdbb14] rounded-lg text-slate-950">
+                  <svg class="w-4 h-4 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider leading-none">TRAINING MODEL</p>
+                  <p class="text-xs font-extrabold text-white leading-none mt-1">100% Practical Classes</p>
+                </div>
+              </div>
+
+              <div class="absolute top-1/2 -left-8 -translate-y-1/2 bg-slate-900/90 text-white px-4 py-2.5 rounded-xl shadow-xl border border-white/10 hidden sm:flex items-center gap-2.5 animate-float-drift z-10" style="animation-delay: 1.2s;">
+                <div class="p-1 bg-emerald-500 rounded-lg text-white">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider leading-none">CAREER SUPPORT</p>
+                  <p class="text-xs font-extrabold text-white leading-none mt-1">Job Placement Help</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNERS LOGOBAR -->
+      <section id="partners-section" class="py-12 bg-white border-y border-slate-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-center font-display font-bold text-xs uppercase tracking-widest text-slate-400 mb-8">Our Graduates Work on Global Marketplaces</p>
+          <div class="relative w-full overflow-hidden">
+            <!-- Sliding Track of Logos -->
+            <div id="partners-track" class="flex gap-12 items-center justify-center flex-wrap md:flex-nowrap">
+              <!-- Rendered dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES SECTION CAROUSEL -->
+      <section id="courses-carousel-section" class="py-20 bg-white dot-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="text-primary font-sans text-xs font-black uppercase tracking-[0.25em] mb-3 block">OUR CURRICULUM</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mb-4 leading-tight">What You Will Learn</h2>
+            <p class="font-sans text-sm sm:text-base text-slate-500 leading-relaxed max-w-2xl mx-auto">Choose your preferred IT track, view our high-demand professional categories, and unlock instant special offers.</p>
+          </div>
+
+          <!-- Filters -->
+          <div id="course-category-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Infinite Carousel Wrapper -->
+          <div class="relative mb-8 px-4 sm:px-14">
+            <button id="carousel-prev" class="absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-slate-200 hover:border-primary/30 bg-white hover:bg-primary/5 flex items-center justify-center transition-all duration-200 shadow-md z-20 cursor-pointer">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <!-- Viewport -->
+            <div id="carousel-viewport" class="overflow-hidden">
+              <div id="carousel-track" class="flex transition-transform duration-500 ease-out will-change-transform">
+                <!-- Dynamic Course Cards inside track -->
+              </div>
+            </div>
+
+            <button id="carousel-next" class="absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-slate-200 hover:border-primary/30 bg-white hover:bg-primary/5 flex items-center justify-center transition-all duration-200 shadow-md z-20 cursor-pointer">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Dot Indicators -->
+          <div id="carousel-dots" class="flex items-center justify-center gap-2 mb-16">
+            <!-- Dynamic dots -->
+          </div>
+
+          <!-- Freelancing Banner -->
+          <div class="rounded-2xl shadow-xl overflow-hidden relative p-8 md:p-12 border border-white/10 isolation-isolate" style="background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 30%), linear-gradient(135deg, #00184b 0%, #002068 45%, #051e50 100%);">
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 26%), radial-gradient(circle at 85% 25%, rgba(255,255,255,0.08), transparent 20%), linear-gradient(135deg, rgba(255,255,255,0.04), transparent 55%);"></div>
+            <div class="absolute top-8 left-8 w-36 h-36 rounded-full bg-white/10 blur-3xl opacity-80 animate-float-drift"></div>
+            <div class="absolute bottom-10 right-10 w-44 h-44 rounded-full bg-[#fdbb14]/10 blur-3xl opacity-60 animate-float-drift" style="animation-delay: 1.5s;"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div class="max-w-2xl text-center md:text-left">
+                <h3 class="font-display font-bold text-2xl md:text-3xl text-white mb-3">Freelancing & Outsourcing Support</h3>
+                <p class="font-sans text-sm md:text-base text-slate-200 leading-relaxed">Receive dedicated guidelines for online earning after completing your course. Master profile creation, portfolio building, and gig optimization strategies for marketplaces like Fiverr and Upwork.</p>
+              </div>
+              <div class="flex flex-col items-center gap-2 shrink-0 relative z-20">
+                <button id="banner-browse-courses" class="bg-[#fdbb14] hover:bg-[#e0a410] text-slate-950 font-black text-sm px-8 py-4 rounded-full shadow-lg transition-all active:scale-95 duration-300 flex items-center gap-2 cursor-pointer">
+                  Start Earning Now
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <span class="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1 mt-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  HIGH-DEMAND TRACK
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENT HIGHLIGHTS GALLERY -->
+      <section id="gallery-highlights-section" class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl space-y-4 mb-16">
+            <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight leading-none">Events & Practical Workshops</h2>
+            <p class="font-sans text-base text-slate-600">Discover how Dream IT Academy is fostering a dynamic, world-class tech and freelancing ecosystem in Naogaon through bootcamps, masterclasses, and networking sessions.</p>
+          </div>
+
+          <!-- Gallery Grid -->
+          <div id="gallery-highlights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Rendered dynamically from script.js -->
+          </div>
+
+          <div class="mt-16 text-center">
+            <button id="gallery-view-all-events" class="inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary-container text-white font-sans font-black text-xs uppercase tracking-widest rounded-xl shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 group cursor-pointer">
+              <span>Explore All Academy Events</span>
+              <svg class="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section id="why-choose-us-section" class="py-20 bg-white relative overflow-hidden border-t border-slate-100">
+        <div class="absolute inset-0 dot-pattern opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="font-sans text-xs font-black uppercase tracking-widest text-secondary bg-secondary-container/10 px-4 py-2 rounded-full inline-block mb-4">Why Choose Us</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight leading-tight mb-4">Why We Are Naogaon's Best IT Training & Freelancing Center</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 transition-transform duration-300 hover:-translate-y-2 cursor-default">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-6 border border-primary/10">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3 leading-snug">Industry-Standard Curriculum</h3>
+              <p class="font-sans text-sm text-slate-600 leading-relaxed">Our courses are meticulously designed to align with current industry demands and freelancing platform requirements.</p>
+            </div>
+            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 transition-transform duration-300 hover:-translate-y-2 cursor-default">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-6 border border-primary/10">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3 leading-snug">Expert Mentorship</h3>
+              <p class="font-sans text-sm text-slate-600 leading-relaxed">Learn directly from successful freelancers and active IT professionals with years of hands-on industry experience.</p>
+            </div>
+            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 transition-transform duration-300 hover:-translate-y-2 cursor-default">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-6 border border-primary/10">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3 leading-snug">Practical Projects</h3>
+              <p class="font-sans text-sm text-slate-600 leading-relaxed">Build a strong, professional-grade portfolio with real-world client projects during your training period.</p>
+            </div>
+            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 transition-transform duration-300 hover:-translate-y-2 cursor-default">
+              <div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-6 border border-primary/10">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-3 leading-snug">Placement Support</h3>
+              <p class="font-sans text-sm text-slate-600 leading-relaxed">Receive expert guidance on freelancing profiles (Upwork, Fiverr) and job application assistance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT US -->
+      <section id="about-us" class="py-24 bg-slate-50 overflow-hidden relative border-t border-slate-100">
+        <div class="absolute top-1/3 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -translate-x-1/2"></div>
+        <div class="absolute bottom-10 right-0 w-80 h-80 bg-secondary-container/5 rounded-full blur-3xl pointer-events-none translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+            <div class="lg:col-span-7 space-y-8 flex flex-col items-center lg:items-start text-center lg:text-left">
+              <div class="space-y-4 flex flex-col items-center lg:items-start">
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight tracking-tight">
+                  Empowering Your <br /><span class="text-primary bg-clip-text">Digital Future</span>
+                </h2>
+                <div class="space-y-4 font-sans text-xs xs:text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  <p class="text-slate-700 font-medium text-sm sm:text-lg">We are a leading IT training institute dedicated to transforming aspiring learners into highly skilled professionals.</p>
+                  <p>Our mission is to bridge the gap between traditional education and dynamic industry demands by providing practical, hands-on training in the latest technologies.</p>
+                  <p>With a team of expert mentors, state-of-the-art laboratory infrastructure, and a comprehensive, modern curriculum, we ensure our students are well-equipped to tackle real-world challenges. Whether you're looking to start a new career, upskill, or become a successful freelancer, we offer the guidance and resources you need to achieve your goals.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative mt-8 lg:mt-0">
+              <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-primary/10 to-transparent blur-xl pointer-events-none"></div>
+              <div class="relative z-10 bg-white p-4 rounded-[2rem] shadow-xl border border-slate-100">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100">
+                  <img
+                    alt="Dream IT Training Lab"
+                    class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-1000 ease-out"
+                    src="assets/images/asset_2.jpg"
+                    loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+              </div>
+              <div class="absolute -bottom-6 -left-6 hidden sm:flex bg-white text-slate-900 px-5 py-3.5 rounded-2xl shadow-lg items-center gap-3 border border-slate-100 z-20 animate-float-drift">
+                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <span class="font-display font-bold text-xs tracking-tight">Expert Mentorship</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT US -->
+      <section id="contact-us" class="py-24 bg-white relative overflow-hidden border-t border-slate-100">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl pointer-events-none -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-secondary-container/5 blur-3xl pointer-events-none -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center max-w-xl mx-auto mb-16">
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">Contact Us</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <h3 class="font-display font-black text-xl sm:text-2xl text-slate-900 tracking-tight mb-6">Direct Contact Channels</h3>
+              <div class="flex-1 flex flex-col gap-6 justify-center">
+
+                <!-- WhatsApp -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:border-primary/25 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-6 group">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl border flex items-center justify-center shrink-0 p-2.5 bg-white transition-all group-hover:scale-105 duration-300 bg-emerald-50/50 border-emerald-100/80">
+                      <img src="assets/icons/asset_3.svg" alt="WhatsApp" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="space-y-1">
+                      <h4 class="font-display font-black text-slate-950 text-base sm:text-lg tracking-tight leading-none">WhatsApp Us</h4>
+                      <div class="pt-0.5">
+                        <span class="font-sans text-xs font-semibold text-slate-600 bg-slate-100/70 px-2.5 py-1 rounded-md border border-slate-200/40 w-fit inline-flex items-center">+880 1234 567 890</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="https://wa.me/8801234567890" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all active:scale-95 whitespace-nowrap shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
+                    <span>Connect Now</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+
+                <!-- Messenger -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:border-primary/25 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-6 group">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl border flex items-center justify-center shrink-0 p-2.5 bg-white transition-all group-hover:scale-105 duration-300 bg-blue-50/50 border-blue-100/80">
+                      <img src="assets/icons/asset_4.svg" alt="Messenger" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="space-y-1">
+                      <h4 class="font-display font-black text-slate-950 text-base sm:text-lg tracking-tight leading-none">Messenger</h4>
+                      <div class="pt-0.5">
+                        <span class="font-sans text-xs font-semibold text-slate-600 bg-slate-100/70 px-2.5 py-1 rounded-md border border-slate-200/40 w-fit inline-flex items-center">m.me/dreamit</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="https://m.me/dreamit" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all active:scale-95 whitespace-nowrap shrink-0 bg-primary hover:bg-primary-container text-white shadow-xs">
+                    <span>Connect Now</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+
+                <!-- Facebook Page -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 hover:border-primary/25 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-6 group">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl border flex items-center justify-center shrink-0 p-2.5 bg-white transition-all group-hover:scale-105 duration-300 bg-indigo-50/50 border-indigo-100/80">
+                      <img src="assets/icons/asset_5.svg" alt="Facebook" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="space-y-1">
+                      <h4 class="font-display font-black text-slate-950 text-base sm:text-lg tracking-tight leading-none">Facebook Page</h4>
+                      <div class="pt-0.5">
+                        <span class="font-sans text-xs font-semibold text-slate-600 bg-slate-100/70 px-2.5 py-1 rounded-md border border-slate-200/40 w-fit inline-flex items-center">facebook.com/dreamit</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a href="https://facebook.com/dreamit" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all active:scale-95 whitespace-nowrap shrink-0 bg-primary hover:bg-primary-container text-white shadow-xs">
+                    <span>Connect Now</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Contacts Info detail -->
+            <div class="lg:col-span-5 flex flex-col bg-slate-50 p-8 rounded-2xl border border-slate-200/80 shadow-xs justify-between">
+              <div>
+                <h4 class="font-display font-black text-lg sm:text-xl text-slate-900 tracking-tight border-b border-slate-150 pb-4 mb-6">Details</h4>
+                <div class="space-y-8">
+                  <!-- Phone Support -->
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white border border-slate-200 rounded-xl flex items-center justify-center shrink-0 p-2.5 text-primary">
+                      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="flex-1">
+                      <h5 class="font-display font-black text-base text-slate-950 mb-1 tracking-tight">Call Hotline</h5>
+                      <p class="font-sans text-xs sm:text-sm text-slate-500 mb-2 leading-relaxed">Our helpdesk is active from 9:00 AM to 8:00 PM.</p>
+                      <div class="flex flex-wrap items-center gap-3 mt-1.5">
+                        <span class="font-sans text-base sm:text-lg font-black text-slate-900">+880 1234 567 890</span>
+                        <a href="tel:+8801234567890" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-white font-bold text-[10px] uppercase tracking-wider transition-all active:scale-95">Call Support</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Email support -->
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white border border-slate-200 rounded-xl flex items-center justify-center shrink-0 p-2.5">
+                      <img src="assets/icons/asset_6.svg" alt="Gmail" class="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                      <h5 class="font-display font-black text-base text-slate-950 mb-1 tracking-tight">Support Email</h5>
+                      <p class="font-sans text-xs sm:text-sm text-slate-500 mb-2 leading-relaxed">Write to us for any official collaborations or verification.</p>
+                      <a href="mailto:info@dreamit.com" class="font-sans text-sm sm:text-base font-semibold text-primary hover:underline">info@dreamit.com</a>
+                    </div>
+                  </div>
+
+                  <!-- Address support -->
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white border border-slate-200 rounded-full flex items-center justify-center shrink-0 p-2.5 shadow-xs overflow-hidden">
+                      <img src="assets/icons/asset_7.svg" alt="Google Maps" class="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                      <h5 class="font-display font-black text-base text-slate-950 mb-1 tracking-tight">Our Campus Address</h5>
+                      <p class="font-sans text-xs sm:text-sm text-slate-500 mb-2 leading-relaxed">Visit our state-of-the-art learning center for face-to-face assistance.</p>
+                      <p class="font-sans text-xs sm:text-sm font-medium text-slate-700">Main Road, Naogaon Sadar, Naogaon, Bangladesh</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 2. COURSES VIEW (SPA SECTION) -->
+    <div id="courses-view" class="spa-section">
+      <section class="py-24 bg-slate-50 relative overflow-hidden">
+
+        <!-- Header Catalogue Banner -->
+        <div class="relative py-12 mb-12 bg-primary text-white overflow-hidden rounded-3xl mx-4 sm:mx-6 lg:mx-8 px-8 border border-white/10">
+          <div class="absolute inset-0 opacity-10 dot-pattern"></div>
+          <div class="relative z-10 max-w-3xl space-y-3">
+            <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight">Professional IT Course Catalog</h1>
+            <p class="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">Filter and browse through our professional training courses. Learn industry-leading tools and begin working as a certified expert.</p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+          <!-- Catalogue Filters Bar -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-xs flex flex-col gap-6">
+            <div class="flex flex-col md:flex-row gap-4 items-stretch justify-between">
+              <!-- Search query input -->
+              <div class="relative flex-1 max-w-lg">
+                <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  id="course-search-input"
+                  type="text"
+                  placeholder="Search courses by name or keywords..."
+                  class="w-full bg-slate-50 text-slate-800 placeholder-slate-400 font-sans text-sm pl-12 pr-12 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
+                />
+                <span id="course-search-count" class="absolute right-4 top-1/2 -translate-y-1/2 font-sans text-[10px] font-extrabold uppercase tracking-wider bg-slate-200 text-slate-600 px-2 py-1 rounded">0 Courses</span>
+              </div>
+            </div>
+
+            <!-- Catalogue categories buttons row -->
+            <div class="border-t border-slate-100 pt-5">
+              <div class="flex items-center gap-2 mb-3 text-slate-400">
+                <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span class="font-sans text-xs font-black uppercase tracking-widest">Filter by category</span>
+              </div>
+              <div id="catalogue-category-tabs" class="flex gap-2 overflow-x-auto pb-2 scroll-smooth no-scrollbar">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Courses Grid View -->
+          <div id="catalogue-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Individual Course Detail Page View (Dynamically Injected Here) -->
+          <div id="course-detail-viewport" class="hidden space-y-12 bg-white rounded-3xl p-6 sm:p-10 border border-slate-100 shadow-md">
+            <!-- Dynamic course detail structures loaded by script.js -->
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. EVENTS VIEW (SPA SECTION) -->
+    <div id="events-view" class="spa-section">
+      <section class="py-24 bg-slate-50 relative overflow-hidden">
+
+        <!-- Header Catalogue Banner -->
+        <div class="relative py-12 mb-12 bg-primary text-white overflow-hidden rounded-3xl mx-4 sm:mx-6 lg:mx-8 px-8 border border-white/10">
+          <div class="absolute inset-0 opacity-10 dot-pattern"></div>
+          <div class="relative z-10 max-w-3xl space-y-3">
+            <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight">Events & Co-Curriculars</h1>
+            <p class="font-sans text-sm sm:text-base text-slate-200 leading-relaxed">Explore photo galleries, workshop materials, video replays, and summaries of past bootcamps, contests, and practical masterclasses hosted by Dream IT.</p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+          <!-- Event Filters Bar -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-xs flex flex-col gap-6">
+            <div class="flex flex-col md:flex-row gap-4 items-stretch justify-between">
+              <!-- Search query input -->
+              <div class="relative flex-1 max-w-lg">
+                <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input
+                  id="event-search-input"
+                  type="text"
+                  placeholder="Search events by title, description, or location..."
+                  class="w-full bg-slate-50 text-slate-800 placeholder-slate-400 font-sans text-sm pl-12 pr-12 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
+                />
+                <span id="event-search-count" class="absolute right-4 top-1/2 -translate-y-1/2 font-sans text-[10px] font-extrabold uppercase tracking-wider bg-slate-200 text-slate-600 px-2 py-1 rounded">0 Events</span>
+              </div>
+            </div>
+
+            <!-- Event categories buttons row -->
+            <div class="border-t border-slate-100 pt-5">
+              <div class="flex items-center gap-2 mb-3 text-slate-400">
+                <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span class="font-sans text-xs font-black uppercase tracking-widest">Filter by category</span>
+              </div>
+              <div id="event-category-tabs" class="flex gap-2 overflow-x-auto pb-2 scroll-smooth no-scrollbar">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Events Grid View -->
+          <div id="events-grid-viewport" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Pagination details -->
+          <div id="events-pagination-bar" class="flex flex-col items-center gap-4 mt-12">
+            <!-- Dynamic load more or page buttons -->
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-primary text-white pt-16 sm:pt-20 pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden mt-auto border-t border-white/10">
+    <div class="absolute inset-0 z-0 pointer-events-none opacity-5 dot-pattern"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div class="space-y-5">
+          <div class="flex items-center cursor-pointer group w-fit" id="footer-logo-trigger">
+            <img
+              alt="Dream IT Logo"
+              class="h-14 w-auto object-contain bg-white rounded-lg p-1.5 transition-transform duration-300 group-hover:scale-105"
+              src="assets/images/asset_1.jpg"
+              loading="lazy"
+            />
+          </div>
+          <p class="font-sans text-sm text-white/70 leading-relaxed">Empowering the next generation of IT professionals and freelancers with industry-leading practical courses and globally recognized career certifications.</p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-[#fdbb14] hover:bg-[#fdbb14]/10 transition-all duration-200">
+              <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-[#fdbb14] hover:bg-[#fdbb14]/10 transition-all duration-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-[#fdbb14] hover:bg-[#fdbb14]/10 transition-all duration-200">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-5">
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-white/90 border-l-2 border-[#fdbb14] pl-3">Quick Navigation</h4>
+          <ul class="space-y-3 font-sans text-sm text-white/70">
+            <li>
+              <button data-tab="home" class="nav-btn flex items-center gap-2 group cursor-pointer text-left hover:text-white transition-colors duration-200">
+                <svg class="w-3.5 h-3.5 text-white/30 group-hover:translate-x-1 group-hover:text-[#fdbb14] transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Home</span>
+              </button>
+            </li>
+            <li>
+              <button id="footer-nav-about" class="flex items-center gap-2 group cursor-pointer text-left hover:text-white transition-colors duration-200">
+                <svg class="w-3.5 h-3.5 text-white/30 group-hover:translate-x-1 group-hover:text-[#fdbb14] transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>About Us</span>
+              </button>
+            </li>
+            <li>
+              <button data-tab="courses" class="nav-btn flex items-center gap-2 group cursor-pointer text-left hover:text-white transition-colors duration-200">
+                <svg class="w-3.5 h-3.5 text-white/30 group-hover:translate-x-1 group-hover:text-[#fdbb14] transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Our Courses</span>
+              </button>
+            </li>
+            <li>
+              <button data-tab="events" class="nav-btn flex items-center gap-2 group cursor-pointer text-left hover:text-white transition-colors duration-200">
+                <svg class="w-3.5 h-3.5 text-white/30 group-hover:translate-x-1 group-hover:text-[#fdbb14] transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Events & Workshops</span>
+              </button>
+            </li>
+            <li>
+              <button id="footer-nav-contact" class="flex items-center gap-2 group cursor-pointer text-left hover:text-white transition-colors duration-200">
+                <svg class="w-3.5 h-3.5 text-white/30 group-hover:translate-x-1 group-hover:text-[#fdbb14] transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>Contact Us</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div class="space-y-5 sm:col-span-2 lg:col-span-1">
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-white/90 border-l-2 border-[#fdbb14] pl-3">Contact Admissions</h4>
+          <ul class="space-y-4 font-sans text-sm text-white/70">
+            <li class="flex items-start gap-3 group">
+              <div class="p-2 rounded-xl bg-white/10 border border-white/10 text-white/80 group-hover:text-[#fdbb14] transition-colors shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold tracking-wider text-white/50 block mb-0.5">Campus Address</span>
+                <span class="text-white">Main Road, Naogaon Sadar, Naogaon</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 group">
+              <div class="p-2 rounded-xl bg-white/10 border border-white/10 text-white/80 group-hover:text-[#fdbb14] transition-colors shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold tracking-wider text-white/50 block mb-0.5">Phone Support</span>
+                <span class="text-white">+880 1234 567 890</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 group">
+              <div class="p-2 rounded-xl bg-white/10 border border-white/10 text-white/80 group-hover:text-[#fdbb14] transition-colors shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold tracking-wider text-white/50 block mb-0.5">Email Admissions</span>
+                <span class="text-white">info@dreamit.com</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-white/40 text-xs font-sans">
+        <div class="text-center sm:text-left space-y-1">
+          <p>© <span id="current-year">2026</span> Dream IT Computer Academy. All rights reserved.</p>
+          <p>An ISO 9001:2015 Certified Educational Institute</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- DYNAMIC TOAST NOTIFICATION PORTAL -->
+  <div id="toast-portal" class="fixed top-24 left-1/2 -translate-x-1/2 z-[9999] hidden w-[calc(100%-2rem)] max-w-lg">
+    <div class="bg-primary border-2 border-[#fdbb14] text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 animate-scale-up">
+      <svg class="w-8 h-8 text-[#fdbb14] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div>
+        <p class="font-display font-bold text-sm text-white">Enrollment Registered!</p>
+        <p id="toast-message" class="text-xs text-white/80 leading-tight mt-0.5">Congratulations! Our admissions team will get in touch with you shortly!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DISCOUNT SLIDER POPUP -->
+  <div id="discount-slider" class="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 w-auto sm:w-[360px] max-w-[calc(100%-2rem)] sm:max-w-sm z-[9998] bg-primary text-white rounded-2xl shadow-2xl p-5 sm:p-6 border border-white/10 transition-all duration-300">
+    <button id="close-discount-slider" class="absolute top-4 right-4 text-white/70 hover:text-white transition-colors cursor-pointer" aria-label="Close">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="bg-[#fdbb14] text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 fill-slate-950" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/></svg>
+          Limited Offer
+        </span>
+      </div>
+      <div class="space-y-1">
+        <span class="text-[10px] font-black text-[#fdbb14] tracking-wider uppercase">Featured Special Offer</span>
+        <h4 class="font-display font-black text-base sm:text-lg text-white leading-tight">Special 50% Discount on Full Stack Web Development!</h4>
+        <p class="text-white/85 font-mono text-xs sm:text-sm font-bold pt-1">
+          Offer Ends In: <span id="countdown-timer" class="text-[#fdbb14]">04:59:11</span>
+        </p>
+      </div>
+      <button id="enroll-discount-trigger" class="w-full bg-[#fdbb14] hover:bg-[#e0a410] text-slate-950 font-sans font-black text-xs uppercase tracking-widest py-3 rounded-lg transition-all active:scale-95 cursor-pointer">Enroll Now</button>
+    </div>
+  </div>
+
+  <!-- IMMERSIVE EVENT DETAIL MODALPORT PORTAL -->
+  <div id="event-detail-modal" class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-md hidden justify-center p-0 sm:p-4 md:p-6 lg:p-10">
+    <div id="event-modal-card" class="bg-slate-50 w-full max-w-5xl rounded-none sm:rounded-3xl shadow-2xl overflow-hidden relative border border-slate-100 flex flex-col h-fit my-auto max-h-[90vh]">
+      <!-- Filled dynamically in script.js -->
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PHOTO VIEWER OVERLAY -->
+  <div id="lightbox-viewer" class="fixed inset-0 z-[100] bg-slate-950/95 hidden flex-col items-center justify-center p-4">
+    <button id="close-lightbox" class="absolute top-6 right-6 z-[110] bg-slate-900/80 hover:bg-slate-900 text-white p-3 rounded-full border border-white/10 transition-colors cursor-pointer">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="relative w-full max-w-4xl max-h-[80vh] flex items-center justify-center">
+      <button id="lightbox-prev" class="absolute left-4 z-30 bg-slate-900/80 hover:bg-slate-900 text-white p-3 rounded-full border border-white/10 transition-all active:scale-95 cursor-pointer">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <img id="lightbox-img" src="" alt="Expanded slide" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/5 shadow-2xl" />
+
+      <button id="lightbox-next" class="absolute right-4 z-30 bg-slate-900/80 hover:bg-slate-900 text-white p-3 rounded-full border border-white/10 transition-all active:scale-95 cursor-pointer">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="mt-6 text-center space-y-1">
+      <p id="lightbox-counter" class="font-sans text-xs font-black uppercase tracking-widest text-[#fdbb14]">Photo 1 of 1</p>
+      <p id="lightbox-caption" class="font-sans text-sm text-slate-300 font-medium">Live Moment Snapshot</p>
+    </div>
+  </div>
+
+  <!-- SHARE DIALOG PORTAL -->
+  <div id="share-modal" class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/85 backdrop-blur-md hidden justify-center p-4 md:p-6">
+    <div id="direct-share-card" class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden my-auto border border-slate-100 flex flex-col">
+      <!-- Filled dynamically -->
+    </div>
+  </div>
+
+  <!-- Database Variables script file -->
+  <script src="assets/db-snippet.js"></script>
+
+  <!-- Application core interactive JS script -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
